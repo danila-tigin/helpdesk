@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Очередь заявок</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Очередь заявок</h2>
+    {% if tickets %}
+        {% for t in tickets %}
+            <div class="ticket">
+                <b>{{ t.title }}</b> — 
+                <span class="{% if t.status == 'Новая' %}status-new{% elif t.status == 'В работе' %}status-work{% else %}status-closed{% endif %}">
+                    {{ t.status }}
+                </span><br>
+                Место: {{ t.location }} | Категория: {{ t.category }}<br>
+                Автор: {{ t.author.login if t.author else "—" }}<br>
+                {{ t.description }}<br>
+                {% if t.status == "Новая" %}
+                    <form method="post" action="/tickets/{{ t.id }}/take" style="display:inline">
+                        <button>Взять в работу</button>
+                    </form>
+                {% elif t.status == "В работе" and t.executor_id == user.id %}
+                    <form method="post" action="/tickets/{{ t.id }}/close" style="display:inline">
+                        <button>Закрыть</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Очередь пуста.</p>
+    {% endif %}
+    <p><a href="/">На главную</a></p>
+</div>
+</body>
+</html>

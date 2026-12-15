@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои заявки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Мои заявки</h2>
+    <form method="get">
+        Статус:
+        <select name="status">
+            <option value="">Все</option>
+            <option value="Новая" {% if current_status == "Новая" %}selected{% endif %}>Новая</option>
+            <option value="В работе" {% if current_status == "В работе" %}selected{% endif %}>В работе</option>
+            <option value="Закрыта" {% if current_status == "Закрыта" %}selected{% endif %}>Закрыта</option>
+        </select>
+        Сортировка:
+        <select name="sort">
+            <option value="desc" {% if current_sort == "desc" %}selected{% endif %}>Сначала новые</option>
+            <option value="asc" {% if current_sort == "asc" %}selected{% endif %}>Сначала старые</option>
+        </select>
+        <button>Применить</button>
+    </form>
+    <br>
+    {% if tickets %}
+        {% for t in tickets %}
+            <div class="ticket">
+                <b>{{ t.title }}</b> — 
+                <span class="{% if t.status == 'Новая' %}status-new{% elif t.status == 'В работе' %}status-work{% else %}status-closed{% endif %}">
+                    {{ t.status }}
+                </span><br>
+                Место: {{ t.location }} | Категория: {{ t.category }}<br>
+                {{ t.description }}
+                {% if t.status == "Закрыта" %}
+                    {% set review = t.reviews[0] if t.reviews else None %}
+                    {% if review %}
+                        <br><b>Отзыв:</b> {{ review.rating }}/5 — {{ review.comment }}
+                    {% else %}
+                        <form method="post" action="/tickets/{{ t.id }}/review">
+                            <br>Оценка:
+                            <select name="rating">
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                                <option value="1">1</option>
+                            </select>
+                            <input name="comment" placeholder="Комментарий">
+                            <button>Оставить отзыв</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Заявок пока нет.</p>
+    {% endif %}
+    <p><a href="/tickets/create">Создать новую</a> | <a href="/">На главную</a></p>
+</div>
+</body>
+</html>

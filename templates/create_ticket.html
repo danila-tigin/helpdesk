@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создать заявку</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Создать заявку</h2>
+    <form method="post">
+        <input name="title" placeholder="Тема" required style="width:100%"><br>
+        <textarea name="description" placeholder="Описание" required style="width:100%; height:80px"></textarea><br>
+        <input name="location" placeholder="Место (например, 305 комната)" required style="width:100%"><br>
+        <select name="category">
+            <option value="Интернет">Интернет</option>
+            <option value="Принтер">Принтер</option>
+            <option value="Компьютер">Компьютер</option>
+            <option value="Другое">Другое</option>
+        </select><br>
+        <button type="submit">Отправить</button>
+    </form>
+    <p><a href="/">На главную</a></p>
+</div>
+</body>
+</html>

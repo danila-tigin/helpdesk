@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Help Desk</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Система заявок на ремонт</h1>
+    {% if user %}
+        <p>Привет, <b>{{ user.login }}</b> ({{ user.role }})</p>
+        <div class="nav">
+            {% if user.role == "student" %}
+                <a href="/tickets/create">Создать заявку</a> | 
+                <a href="/tickets/my">Мои заявки</a> | 
+            {% elif user.role == "master" %}
+                <a href="/tickets/queue">Очередь заявок</a> | 
+            {% endif %}
+            <a href="/logout">Выйти</a>
+        </div>
+    {% else %}
+        <p>Добро пожаловать в систему заявок на ремонт техники.</p>
+        <div class="nav">
+            <a href="/login">Войти</a> | <a href="/register">Регистрация</a>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
